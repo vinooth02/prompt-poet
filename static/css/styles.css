@@ -1,0 +1,542 @@
+/* =========================
+   Global Reset & Base
+   ========================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-gradient: radial-gradient(circle at top left, #4f46e5 0, #0f172a 40%, #020617 100%);
+    --card-bg: rgba(15, 23, 42, 0.8);
+    --card-border: rgba(148, 163, 184, 0.35);
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --accent: #a855f7;
+    --accent-soft: rgba(168, 85, 247, 0.18);
+    --accent-strong: #ec4899;
+    --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.75);
+    --radius-lg: 1.3rem;
+    --radius-full: 999px;
+    --transition-fast: 150ms ease-out;
+    --transition-med: 220ms ease-out;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================
+   Layout
+   ========================= */
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 0 2rem;
+}
+
+.header {
+    text-align: center;
+    padding: 0 1.5rem 1rem;
+}
+
+.header h1 {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 700;
+    background: linear-gradient(120deg, #e5e7eb, #a5b4fc, #f9a8d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.main {
+    flex: 1;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+/* =========================
+   Cards
+   ========================= */
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.7rem;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(18px);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(129, 140, 248, 0.18), transparent 55%);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.card h2 {
+    position: relative;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.start-card {
+    text-align: center;
+}
+
+.hint {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* =========================
+   Buttons
+   ========================= */
+
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-med),
+        border-color var(--transition-med),
+        color var(--transition-med);
+    outline: none;
+}
+
+.btn:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: none;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+    color: #f9fafb;
+    box-shadow: 0 14px 30px rgba(129, 140, 248, 0.5);
+}
+
+.primary-btn:hover {
+    background: linear-gradient(135deg, #4f46e5, #8b5cf6, #f472b6);
+    transform: translateY(-1px) scale(1.01);
+}
+
+.secondary-btn {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(148, 163, 184, 0.6);
+    color: var(--text-main);
+}
+
+.secondary-btn:hover {
+    background: rgba(30, 64, 175, 0.25);
+    border-color: #a5b4fc;
+    transform: translateY(-1px);
+}
+
+.small-btn {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.82rem;
+}
+
+/* =========================
+   Video & Emotion
+   ========================= */
+
+.video-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.3rem;
+    align-items: stretch;
+}
+
+.video-wrapper {
+    flex: 1 1 260px;
+    max-width: 360px;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.9);
+    background: #020617;
+}
+
+#video {
+    width: 100%;
+    height: auto;
+    display: block;
+    background-color: #020617;
+}
+
+.emotion-info {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.emotion-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: capitalize;
+    border: 1px solid transparent;
+    background: rgba(15, 23, 42, 0.9);
+    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.5);
+}
+
+.emotion-badge.happy {
+    background: rgba(22, 163, 74, 0.18);
+    border-color: rgba(22, 163, 74, 0.7);
+    color: #bbf7d0;
+}
+
+.emotion-badge.sad {
+    background: rgba(37, 99, 235, 0.18);
+    border-color: rgba(37, 99, 235, 0.8);
+    color: #bfdbfe;
+}
+
+.emotion-badge.neutral {
+    background: rgba(148, 163, 184, 0.18);
+    border-color: rgba(148, 163, 184, 0.7);
+    color: #e5e7eb;
+}
+
+.emotion-badge.angry {
+    background: rgba(248, 113, 113, 0.18);
+    border-color: rgba(248, 113, 113, 0.8);
+    color: #fee2e2;
+}
+
+.emotion-badge.surprised {
+    background: rgba(250, 204, 21, 0.18);
+    border-color: rgba(250, 204, 21, 0.9);
+    color: #fef9c3;
+}
+
+/* NEW: crying emotion badge */
+.emotion-badge.crying {
+    background: rgba(59, 130, 246, 0.25);
+    border-color: rgba(59, 130, 246, 0.95);
+    color: #dbeafe;
+}
+
+.emotion-note {
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* =========================
+   Image upload (photo-based emotion)
+   ========================= */
+
+.image-upload {
+    margin-top: 0.8rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.9rem;
+    border: 1px dashed rgba(148, 163, 184, 0.6);
+    background: rgba(15, 23, 42, 0.75);
+}
+
+.image-upload-label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+}
+
+#imageUpload {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+    color: var(--text-muted);
+}
+
+#imagePreview {
+    display: block;
+    max-width: 190px;
+    max-height: 140px;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    object-fit: cover;
+    margin-bottom: 0.45rem;
+}
+
+.image-upload-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* =========================
+   Form
+   ========================= */
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+    font-size: 0.93rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    font: inherit;
+    outline: none;
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--text-main);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(156, 163, 175, 0.9);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #a855f7;
+    background: rgba(15, 23, 42, 0.95);
+    box-shadow: 0 0 0 1px var(--accent-soft),
+                0 10px 25px rgba(15, 23, 42, 0.9);
+    transform: translateY(-1px);
+}
+
+.form-actions {
+    margin-top: 1.1rem;
+}
+
+.status-message {
+    margin-top: 0.7rem;
+    font-size: 0.88rem;
+}
+
+/* =========================
+   Poem Output
+   ========================= */
+
+.poem-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+}
+
+.poem-note,
+.variants-note {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.poem-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+#poemTitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* NEW: TTS controls */
+
+.tts-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+/* switch styling */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: rgba(148, 163, 184, 0.45);
+    border-radius: var(--radius-full);
+    transition: background var(--transition-fast);
+}
+
+.slider::before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    top: 3px;
+    background: #020617;
+    border-radius: 999px;
+    transition: transform var(--transition-fast);
+}
+
+.switch input:checked + .slider {
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(16px);
+}
+
+.tts-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.poem-text {
+    margin-top: 0.5rem;
+    background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95));
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    white-space: pre-wrap;
+    font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.9);
+}
+
+/* Variants */
+
+.variants-container {
+    margin-top: 1.2rem;
+    border-top: 1px dashed rgba(148, 163, 184, 0.6);
+    padding-top: 0.9rem;
+}
+
+.variant {
+    margin-bottom: 1rem;
+}
+
+.variant-title {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    font-size: 0.92rem;
+}
+
+.variant-pre {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 0.8rem;
+    padding: 0.8rem 1rem;
+    white-space: pre-wrap;
+    font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+/* =========================
+   Footer
+   ========================= */
+
+.footer {
+    text-align: center;
+    padding: 1.1rem 1rem 0.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (min-width: 900px) {
+    .main {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    #poemCard {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .card {
+        padding: 1.25rem 1.3rem;
+    }
+
+    .video-row {
+        flex-direction: column;
+    }
+
+    .poem-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tts-wrapper {
+        align-self: flex-start;
+    }
+}

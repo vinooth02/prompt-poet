@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotion-Based Poem Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <h1>Emotion-Based Poem Generator</h1>
+        <p class="subtitle">
+            Let your face, feelings, and words blend into a custom poem.
+        </p>
+    </header>
+
+    <main class="main">
+        <!-- Start Panel -->
+        <section class="card start-card">
+            <h2>Welcome</h2>
+            <p>
+                This app uses your webcam or a photo plus a few simple questions to craft a poem
+                that reflects how you feel right now.
+            </p>
+            <button id="startButton" class="btn primary-btn">
+                Start Emotion-Based Poem
+            </button>
+            <p class="hint">
+                When you click start, your browser will ask for permission to use the camera.
+            </p>
+        </section>
+
+        <!-- Video & Emotion Panel -->
+        <section class="card" id="videoCard" style="display: none;">
+            <h2>Your Current Emotion</h2>
+            <div class="video-row">
+                <div class="video-wrapper">
+                    <video id="video" autoplay playsinline muted></video>
+                    <canvas id="emotionCanvas" width="320" height="240" hidden></canvas>
+                </div>
+
+                <div class="emotion-info">
+                    <p>Detected Emotion:</p>
+                    <span id="emotionBadge" class="emotion-badge neutral">Neutral</span>
+
+                    <!-- Capture from camera -->
+                    <div style="margin-top: 0.6rem;">
+                        <button id="captureButton" class="btn secondary-btn small-btn">
+                            📸 Capture from Camera
+                        </button>
+                    </div>
+
+                    <p class="emotion-note">
+                        We estimate your emotion from brightness and colour in your video or captured/uploaded image.
+                        You can either take a snapshot from the live camera or upload a photo.
+                    </p>
+
+                    <!-- Upload image option -->
+                    <div class="image-upload">
+                        <label for="imageUpload" class="image-upload-label">
+                            Or upload a picture instead:
+                        </label>
+                        <input type="file" id="imageUpload" accept="image/*">
+                        <img id="imagePreview" alt="Uploaded preview" style="display:none;">
+                        <p class="image-upload-hint">
+                            We’ll analyse the image to guess if you look happy, sad, angry, crying, surprised or neutral.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Questionnaire Panel -->
+        <section class="card" id="formCard" style="display: none;">
+            <h2>Tell Us a Little More</h2>
+            <form id="poemForm">
+                <div class="form-group">
+                    <label for="topic">What is the main topic you are thinking about?</label>
+                    <input type="text" id="topic" name="topic" placeholder="e.g. exams, friendship, future, rain">
+                </div>
+
+                <div class="form-group">
+                    <label for="recipient">Who is this poem for?</label>
+                    <input type="text" id="recipient" name="recipient" placeholder="e.g. myself, my best friend, my mom">
+                </div>
+
+                <div class="form-group">
+                    <label for="desiredFeel">How should the poem feel?</label>
+                    <select id="desiredFeel" name="desiredFeel">
+                        <option value="">-- Select --</option>
+                        <option value="hopeful">Hopeful</option>
+                        <option value="nostalgic">Nostalgic</option>
+                        <option value="comforting">Comforting</option>
+                        <option value="motivational">Motivational</option>
+                        <option value="reflective">Reflective</option>
+                        <option value="calm">Calm</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="length">Preferred length</label>
+                    <select id="length" name="length">
+                        <option value="short">Short</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="long">Long</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="extraNotes">Anything else you'd like the poem to mention?</label>
+                    <textarea id="extraNotes" name="extraNotes" rows="3"
+                              placeholder="e.g. a rainy evening, our college canteen, feeling both scared and excited"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn primary-btn">Generate Poem</button>
+                    <button type="button" id="resetButton" class="btn secondary-btn">Generate Another Poem</button>
+                </div>
+
+                <p id="statusMessage" class="status-message"></p>
+            </form>
+        </section>
+
+        <!-- Poem Output Panel -->
+        <section class="card" id="poemCard" style="display: none;">
+            <h2>Recommended Poem</h2>
+            <p class="poem-note">
+                Based on your answers and detected emotion, this is the poem we recommend most.
+                Below it you’ll see a couple of alternative options.
+            </p>
+
+            <div id="poemMeta" class="poem-meta"></div>
+
+            <div class="poem-header-row">
+                <div>
+                    <h3 id="poemTitle"></h3>
+                </div>
+
+                <!-- Voice toggle + read + download buttons -->
+                <div class="tts-wrapper">
+                    <label class="switch">
+                        <input type="checkbox" id="ttsToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="tts-label">Voice</span>
+
+                    <button id="readPoemBtn" class="btn secondary-btn small-btn">
+                        🔊 Read Poem
+                    </button>
+
+                    <button id="downloadPdfBtn" class="btn secondary-btn small-btn">
+                        ⬇ PDF
+                    </button>
+                </div>
+            </div>
+
+            <pre id="poemText" class="poem-text"></pre>
+
+            <div id="variantsContainer" class="variants-container">
+                <h3>Other Poem Options</h3>
+                <p class="variants-note">
+                    These are extra versions you can choose from, but the one above is our top recommendation.
+                </p>
+                <div id="variants"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        
+    </footer>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
