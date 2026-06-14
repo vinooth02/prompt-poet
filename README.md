@@ -79,7 +79,7 @@ http://127.0.0.1:5000
 
 ---
 
-##Learning Outcomes
+Learning Outcomes
 
 Through this project, the following concepts were explored:
 * Flask Web Framework
